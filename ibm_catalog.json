@@ -41,7 +41,7 @@
         "linux"
       ],
       "short_description": "Deploy Oracle Database on Power Virtual Server",
-      "long_description": "This automated deployable architecture deploys Oracle Database 19c on IBM Power Virtual Server (PowerVS). It supports both Single Instance (SI) and Real Application Clusters (RAC) configurations, and can be deployed in both public and private PowerVS environments.\n\nUsing Terraform, RHEL and AIX virtual server instances are provisioned. The RHEL instance acts as the Ansible controller and NFS server for staging Oracle binaries retrieved from IBM Cloud Object Storage (COS). The Oracle Database can be configured on Automatic Storage Management (ASM) or Journal File System (JFS2) for Single Instance deployments. RAC deployments use ASM exclusively for shared storage across cluster nodes.\n\nThe architecture provisions all required infrastructure first — compute, storage, and networking — followed by automated Oracle Grid Infrastructure and Database installation using Ansible playbooks.",
+      "long_description": "This automated deployable architecture deploys Oracle Database 19c on IBM Power Virtual Server (PowerVS). It supports both Single Instance (SI) and Real Application Clusters (RAC) configurations, and can be deployed in both public and private PowerVS environments. The SI One Click and RAC One Click variations are fully automated full-stack deployments with minimal prerequisites. They also create the PowerVS VPC landing zone and are supported on public PowerVS only.\n\nUsing Terraform, RHEL and AIX virtual server instances are provisioned. The RHEL instance acts as the Ansible controller and NFS server for staging Oracle binaries retrieved from IBM Cloud Object Storage (COS). The Oracle Database can be configured on Automatic Storage Management (ASM) or Journal File System (JFS2) for Single Instance deployments. RAC deployments use ASM exclusively for shared storage across cluster nodes.\n\nThe architecture provisions all required infrastructure first — compute, storage, and networking — followed by automated Oracle Grid Infrastructure and Database installation using Ansible playbooks.",
       "offering_docs_url": "https://github.com/terraform-ibm-modules/terraform-ibm-powervs-oracle/blob/main/README.md",
       "offering_icon_url": "data:image/svg+xml;base64,PHN2ZyBpZD0iU0FQb25Qb3dlciIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDMyIDMyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9IjB3cG82d2txd2EiIHgxPSItMTg1NS4yMDgiIHkxPSItMjUwMi41NjMiIHgyPSItMTg1NS4yMDgiIHkyPSItMjUyMi4xNzkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMS4wNiAwIDAgLS40OTEgMTk3My42NzYgLTEyMjcuMjkzKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwODB2MGMwMnZiIiB4MT0iMzI4LjUwMiIgeTE9Ii02NzY1LjY0NyIgeDI9IjMyOC41MDIiIHkyPSItNjc4NS4yNjMiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMS4wNiAwIDAgLjUxNSAtMzM5Ljk2NyAzNTEzLjI1KSIgeGxpbms6aHJlZj0iIzB3cG82d2txd2EiLz48bGluZWFyR3JhZGllbnQgaWQ9ImRrMDJ3NXQweWMiIHgxPSItOTUzLjI2NiIgeTE9Ii0yODI4LjY1OSIgeDI9Ii05NTMuMjY2IiB5Mj0iLTI4MzguNTMzIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEuMDYgMCAwIC0uNjY5IDEwMzcuMjE4IC0xODc2LjQzOSkiIHhsaW5rOmhyZWY9IiMwd3BvNndrcXdhIi8+PGxpbmVhckdyYWRpZW50IGlkPSJvbjF6NG9xNmVkIiB4MT0iLTE5MjMuMjUiIHkxPSItMjYyMC4yOSIgeDI9Ii0xOTIzLjI1IiB5Mj0iLTI2MjcuODg1IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEuMDYgMCAwIC42NjkgMjA0OC4wOTEgMTc4Mi4zNjQpIiB4bGluazpocmVmPSIjMHdwbzZ3a3F3YSIvPjxsaW5lYXJHcmFkaWVudCBpZD0iZGw0OXc5YXdnZSIgeDE9Ii0xOTE1LjgwMiIgeTE9Ii0zMTkxLjI5NSIgeDI9Ii0xOTE1LjgwMiIgeTI9Ii0zMTk4Ljg4OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxLjA2IDAgMCAuNjY5IDIwNDMuNDggMjE0MS4xMjgpIiB4bGluazpocmVmPSIjMHdwbzZ3a3F3YSIvPjxsaW5lYXJHcmFkaWVudCBpZD0iemI2Y3VlbnRsZyIgeDE9IjAiIHkxPSIzMiIgeDI9IjMyIiB5Mj0iMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjEiIHN0b3AtY29sb3I9IiMwOGJkYmEiLz48c3RvcCBvZmZzZXQ9Ii45IiBzdG9wLWNvbG9yPSIjMGY2MmZlIi8+PC9saW5lYXJHcmFkaWVudD48bWFzayBpZD0iOG5zZ3FxYnBjZiIgeD0iMCIgeT0iMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMTUuOTgyIDMwYy03LjcyIDAtMTQtNi4yOC0xNC0xNHM2LjI4MS0xNCAxNC0xNCAxNCA2LjI4IDE0IDE0LTYuMjggMTQtMTQgMTR6bTAtMjZjLTYuNjE3IDAtMTIgNS4zODMtMTIgMTJzNS4zODMgMTIgMTIgMTIgMTItNS4zODMgMTItMTItNS4zODMtMTItMTItMTJ6IiBzdHlsZT0iZmlsbDojZmZmIi8+PHBhdGggZD0iTTMwLjY5MSAzMC43MDhIMTEuNzI5bDMtOC43MDggMTAuNDY1LjAxMSA1LjU3Ny0uMDIxLS4wOCA4LjcxOHpNNi45ODIgMjBsLTYgNS40OTRWNi44MDdsNiA1LjAxNVYyMHpNMTYuMDAzIDFoMTQuOTk5djEzLjAzMkgxNi4wMDN6Ii8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoLTEzNSA3Ljk0MyA2Ljc4NykiIHN0eWxlPSJmaWxsOnVybCgjMHdwbzZ3a3F3YSkiIGQ9Ik00Ljc2NCAxLjk3aDYuMzU3djkuNjM1SDQuNzY0eiIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDEzNSA4LjEwNiAyNS4zNDQpIiBzdHlsZT0iZmlsbDp1cmwoI3A4MHYwYzAydmIpIiBkPSJNNC45MjggMjAuMjk1aDYuMzU3djEwLjA5OEg0LjkyOHoiLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMjcuMTYxIDE4Ljg2MykiIHN0eWxlPSJmaWxsOnVybCgjZGswMnc1dDB5YykiIGQ9Ik0yMy45ODIgMTUuNTYxaDYuMzU3djYuNjA0aC02LjM1N3oiLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtNzAuNzkgMTAuMjYyIDI3LjE5NSkiIHN0eWxlPSJmaWxsOnVybCgjb24xejRvcTZlZCkiIGQ9Ik03LjA4NCAyNC42NTVoNi4zNTd2NS4wOEg3LjA4NHoiLz48cGF0aCBkPSJNOC45ODIgMjAuOThoLTZjLTEuMTAzIDAtMi0uODk3LTItMnYtNmMwLTEuMTAzLjg5Ny0yIDItMmg2YzEuMTAzIDAgMiAuODk3IDIgMnY2YzAgMS4xMDMtLjg5NyAyLTIgMnptLTYtOHY2aDYuMDAxdi02SDIuOTgyek0yOS4wMDIgMzFoLTEzYy0xLjEwMyAwLTItLjg5Ny0yLTJ2LTRjMC0xLjEwMy44OTctMiAyLTJoMTNjMS4xMDMgMCAyIC44OTcgMiAydjRjMCAxLjEwMy0uODk3IDItMiAyem0tMTMtNnY0aDEzLjAwMXYtNEgxNi4wMDJ6IiBzdHlsZT0iZmlsbDojZmZmIi8+PGNpcmNsZSBjeD0iMTkuMDAyIiBjeT0iMjciIHI9IjEiIHN0eWxlPSJmaWxsOiNmZmYiLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMTMuNTQzIDQuMDMyKSIgc3R5bGU9ImZpbGw6dXJsKCNkbDQ5dzlhd2dlKSIgZD0iTTEwLjM2NCAxLjQ5Mmg2LjM1N3Y1LjA4aC02LjM1N3oiLz48L21hc2s+PC9kZWZzPjxnIHN0eWxlPSJtYXNrOnVybCgjOG5zZ3FxYnBjZikiPjxwYXRoIHN0eWxlPSJmaWxsOnVybCgjemI2Y3VlbnRsZykiIGQ9Ik0wIDBoMzJ2MzJIMHoiLz48L2c+PHBhdGggZD0iTTI1LjQ2MiAxMkgxOWExIDEgMCAwIDEtMS0xVjQuMDM1YTEgMSAwIDAgMSAuOTk3LTFsMTItLjAzNUgzMWExIDEgMCAwIDEgLjc4NCAxLjYyMWwtNS41MzggN2EuOTk4Ljk5OCAwIDAgMS0uNzg0LjM3OXpNMjAgMTBoNC45NzhsMy45NTEtNC45OTRMMjAgNS4wMzJWMTB6IiBzdHlsZT0iZmlsbDojMDAxZDZjIi8+PC9zdmc+",
       "features": [
@@ -56,6 +56,14 @@
         {
           "title": "Creates an Real Application Cluster (RAC) Oracle Database.",
           "description": "Get started with Oracle RAC Database by creating and configuring a RAC instance."
+        },
+        {
+          "title": "Creates a Single Instance Oracle Database with one click (public only).",
+          "description": "Fully automated Oracle Single Instance deployment, including the PowerVS VPC landing zone, on public PowerVS."
+        },
+        {
+          "title": "Creates a Real Application Cluster (RAC) Oracle Database with one click (public only).",
+          "description": "Fully automated Oracle RAC deployment, including the PowerVS VPC landing zone, on public PowerVS."
         }
       ],
       "support_details": "This product is in the community registry, as such support is handled through the originated repo. If you experience issues please open an issue in that repository [https://github.com/terraform-ibm-modules/terraform-ibm-powervs-oracle/issues](https://github.com/terraform-ibm-modules/terraform-ibm-powervs-oracle/issues). Please note this product is not supported via the IBM Cloud Support Center.",
@@ -270,20 +278,20 @@
               "key": "pi_aix_image_name",
               "display_name": "AIX OS Image Name",
               "type": "string",
-              "default_value": "7300-04-00",
+              "default_value": "7300-04-02",
               "required": false,
               "options": [
                 {
-                  "displayname": "7200-05-11",
-                  "value": "7200-05-11"
+                  "displayname": "7200-05-13",
+                  "value": "7200-05-13"
                 },
                 {
-                  "displayname": "7300-03-01",
-                  "value": "7300-03-01"
+                  "displayname": "7300-03-03",
+                  "value": "7300-03-03"
                 },
                 {
-                  "displayname": "7300-04-00",
-                  "value": "7300-04-00"
+                  "displayname": "7300-04-02",
+                  "value": "7300-04-02"
                 }
               ]
             },
@@ -747,20 +755,20 @@
               "key": "pi_aix_image_name",
               "display_name": "AIX OS Image Name",
               "type": "string",
-              "default_value": "7300-04-00",
+              "default_value": "7300-04-02",
               "required": false,
               "options": [
                 {
-                  "displayname": "7200-05-11",
-                  "value": "7200-05-11"
+                  "displayname": "7200-05-13",
+                  "value": "7200-05-13"
                 },
                 {
-                  "displayname": "7300-03-01",
-                  "value": "7300-03-01"
+                  "displayname": "7300-03-03",
+                  "value": "7300-03-03"
                 },
                 {
-                  "displayname": "7300-04-00",
-                  "value": "7300-04-00"
+                  "displayname": "7300-04-02",
+                  "value": "7300-04-02"
                 }
               ]
             },
@@ -868,7 +876,7 @@
             {
               "key": "ru_version",
               "display_name": "Oracle Patch Version (RU)",
-              "default_value": "19.30",
+              "default_value": "19.33",
               "type": "string",
               "required": true,
               "options": [
@@ -935,6 +943,18 @@
                 {
                   "displayname": "RU 19.30",
                   "value": "19.30"
+                },
+                {
+                  "displayname": "RU 19.31",
+                  "value": "19.31"
+                },
+                {
+                  "displayname": "RU 19.32",
+                  "value": "19.32"
+                },
+                {
+                  "displayname": "RU 19.33",
+                  "value": "19.33"
                 }
               ]
             },
@@ -1022,7 +1042,7 @@
               },
               "default_value": {
                 "memory_gb": "24",
-                "cores": null,
+                "cores": 0.5,
                 "core_type": "shared",
                 "machine_type": "s1022",
                 "pin_policy": "hard",
@@ -1256,24 +1276,20 @@
               "key": "pi_aix_image_name",
               "display_name": "AIX OS Image Name",
               "type": "string",
-              "default_value": "7300-04-00",
+              "default_value": "7300-04-02",
               "required": false,
               "options": [
                 {
-                  "displayname": "7200-05-11",
-                  "value": "7200-05-11"
+                  "displayname": "7200-05-13",
+                  "value": "7200-05-13"
                 },
                 {
-                  "displayname": "7300-03-01",
-                  "value": "7300-03-01"
+                  "displayname": "7300-03-03",
+                  "value": "7300-03-03"
                 },
                 {
-                  "displayname": "7300-04-00",
-                  "value": "7300-04-00"
-                },
-                {
-                  "displayname": "7300-03-02",
-                  "value": "7300-03-02"
+                  "displayname": "7300-04-02",
+                  "value": "7300-04-02"
                 }
               ]
             },
@@ -1659,7 +1675,7 @@
               "type": "string",
               "required": true,
               "default_value": "",
-              "description": "IBM Cloud data center location where IBM PowerVS infrastructure will be created (e.g., dal10, eu-de-1, lon04). The VPC region is derived automatically from this zone."
+              "description": "IBM Cloud data center location where IBM PowerVS infrastructure will be created (e.g., dal10, eu-de-1, lon04). The VPC region is derived automatically from this zone. See all available zones at [IBM PowerVS Cloud Regions](https://www.ibm.com/docs/en/power-virtual-server?topic=locations-cloud-regions)"
             },
             {
               "key": "powervs_resource_group_name",
@@ -1690,12 +1706,36 @@
               "required": false
             },
             {
+              "key": "rac_public_cidr",
+              "display_name": "RAC Public Network CIDR",
+              "type": "string",
+              "default_value": "172.16.10.0/24",
+              "required": false,
+              "description": "Network CIDR of the Oracle RAC public network (client connections, node VIPs and SCAN). Must be a private (RFC 1918) network address with a prefix length of /24 or larger, because the last IPs (.241 - .254) are reserved for the SCAN and node VIPs. It must not overlap with any other network of this deployment."
+            },
+            {
+              "key": "rac_private1_cidr",
+              "display_name": "RAC Private Network 1 CIDR",
+              "type": "string",
+              "default_value": "10.60.30.0/28",
+              "required": false,
+              "description": "Network CIDR of the first Oracle RAC private interconnect network (cluster heartbeat). Must be a private (RFC 1918) network address with a prefix length of /28 or larger. It must not overlap with any other network of this deployment."
+            },
+            {
+              "key": "rac_private2_cidr",
+              "display_name": "RAC Private Network 2 CIDR",
+              "type": "string",
+              "default_value": "10.50.20.0/28",
+              "required": false,
+              "description": "Network CIDR of the second Oracle RAC private interconnect network (cluster heartbeat). Must be a private (RFC 1918) network address with a prefix length of /28 or larger. It must not overlap with any other network of this deployment."
+            },
+            {
               "key": "external_access_ip",
               "display_name": "External Access IP (CIDR)",
               "type": "string",
               "default_value": "0.0.0.0/0",
               "required": true,
-              "description": "Source IP/CIDR for SSH access. Use your public IP for security (e.g., 203.0.113.5/32)"
+              "description": "Source IP/CIDR for SSH access. Use your public IP for security (e.g., 203.0.113.5/32). The default value 0.0.0.0/0 makes the resources publicly accessible."
             },
             {
               "key": "ssh_public_key",
@@ -1762,31 +1802,27 @@
               "key": "pi_aix_image_name",
               "display_name": "AIX OS Image Name",
               "type": "string",
-              "default_value": "7300-04-00",
+              "default_value": "7300-04-02",
               "required": false,
               "options": [
                 {
-                  "displayname": "7200-05-11",
-                  "value": "7200-05-11"
+                  "displayname": "7200-05-13",
+                  "value": "7200-05-13"
                 },
                 {
-                  "displayname": "7300-03-01",
-                  "value": "7300-03-01"
+                  "displayname": "7300-03-03",
+                  "value": "7300-03-03"
                 },
                 {
-                  "displayname": "7300-04-00",
-                  "value": "7300-04-00"
-                },
-                {
-                  "displayname": "7300-03-02",
-                  "value": "7300-03-02"
+                  "displayname": "7300-04-02",
+                  "value": "7300-04-02"
                 }
               ]
             },
             {
               "key": "pi_aix_instance",
               "display_name": "AIX Instance Configuration(CPU,Mem)",
-              "description": "Configuration for the IBM PowerVS AIX instance where Oracle Database will be installed. IMPORTANT: memory_gb must be at least 16GB. Fields: memory_gb (RAM in GB, minimum 16GB required), cores (number of virtual processors), core_type (shared | capped | dedicated), machine_type (e.g., s1022 or e980), pin_policy (hard | soft), health_status (OK | Warning | Critical).",
+              "description": "Configuration for the IBM PowerVS AIX instance where Oracle RAC will be installed. This configuration is applied to each RAC node. IMPORTANT: memory_gb must be at least 24GB. Fields: memory_gb (RAM in GB, minimum 24GB required), cores (number of virtual processors), core_type (shared | capped | dedicated), machine_type (e.g., s1022 or e980), pin_policy (hard | soft), health_status (OK | Warning | Critical).",
               "required": false,
               "custom_config": {
                 "grouping": "deployment",
@@ -1794,8 +1830,8 @@
                 "type": "json_editor"
               },
               "default_value": {
-                "memory_gb": "16",
-                "cores": null,
+                "memory_gb": "24",
+                "cores": 0.5,
                 "core_type": "shared",
                 "machine_type": "s1022",
                 "pin_policy": "hard",
@@ -2052,6 +2088,134 @@
                 }
               ],
               "custom_config": {}
+            },
+            {
+              "key": "time_zone",
+              "display_name": "Oracle Server Time Zone",
+              "type": "string",
+              "default_value": "America/Los_Angeles",
+              "required": false,
+              "options": [
+                {
+                  "displayname": "US Pacific (Los Angeles)",
+                  "value": "America/Los_Angeles"
+                },
+                {
+                  "displayname": "US Eastern (New York)",
+                  "value": "America/New_York"
+                },
+                {
+                  "displayname": "UTC",
+                  "value": "UTC"
+                },
+                {
+                  "displayname": "UK (London)",
+                  "value": "Europe/London"
+                },
+                {
+                  "displayname": "India (Kolkata)",
+                  "value": "Asia/Kolkata"
+                }
+              ]
+            },
+            {
+              "key": "ru_version",
+              "display_name": "Oracle Patch Version (RU)",
+              "default_value": "19.33",
+              "type": "string",
+              "required": true,
+              "options": [
+                {
+                  "displayname": "RU 19.15",
+                  "value": "19.15"
+                },
+                {
+                  "displayname": "RU 19.16",
+                  "value": "19.16"
+                },
+                {
+                  "displayname": "RU 19.17",
+                  "value": "19.17"
+                },
+                {
+                  "displayname": "RU 19.18",
+                  "value": "19.18"
+                },
+                {
+                  "displayname": "RU 19.19",
+                  "value": "19.19"
+                },
+                {
+                  "displayname": "RU 19.20",
+                  "value": "19.20"
+                },
+                {
+                  "displayname": "RU 19.21",
+                  "value": "19.21"
+                },
+                {
+                  "displayname": "RU 19.22",
+                  "value": "19.22"
+                },
+                {
+                  "displayname": "RU 19.23",
+                  "value": "19.23"
+                },
+                {
+                  "displayname": "RU 19.24",
+                  "value": "19.24"
+                },
+                {
+                  "displayname": "RU 19.25",
+                  "value": "19.25"
+                },
+                {
+                  "displayname": "RU 19.26",
+                  "value": "19.26"
+                },
+                {
+                  "displayname": "RU 19.27",
+                  "value": "19.27"
+                },
+                {
+                  "displayname": "RU 19.28",
+                  "value": "19.28"
+                },
+                {
+                  "displayname": "RU 19.29",
+                  "value": "19.29"
+                },
+                {
+                  "displayname": "RU 19.30",
+                  "value": "19.30"
+                },
+                {
+                  "displayname": "RU 19.31",
+                  "value": "19.31"
+                },
+                {
+                  "displayname": "RU 19.32",
+                  "value": "19.32"
+                },
+                {
+                  "displayname": "RU 19.33",
+                  "value": "19.33"
+                }
+              ]
+            },
+            {
+              "key": "cluster_domain",
+              "display_name": "Cluster Domain Name",
+              "default_value": "da.com",
+              "type": "string",
+              "required": false
+            },
+            {
+              "key": "cluster_name",
+              "display_name": "RAC Cluster Name",
+              "default_value": "orac-cluster",
+              "type": "string",
+              "required": true
             }
           ],
           "iam_permissions": [
@@ -2115,7 +2279,7 @@
               {
                 "diagram": {
                   "caption": "Oracle RAC Ready-to-Go on Power Virtual Server with VPC Landing Zone",
-                  "url": "https://raw.githubusercontent.com/terraform-ibm-modules/terraform-ibm-powervs-oracle/main/images/Oracle_DA_RAC_ReadyToGo.svg",
+                  "url": "https://raw.githubusercontent.com/nava-dba/terraform-ibm-oracle-powervs-da/cc9221947b5dc3fbe71fffa05bb2af54d8e44cd0/images/Oracle_DA_RAC_FA.svg",
                   "type": "image/svg+xml"
                 },
                 "description": "This fully automated deployable architecture provisions Oracle Real Application Clusters (RAC) on IBM Power Virtual Server with complete VPC landing zone integration. It creates VPC infrastructure, PowerVS workspace, network services, and deploys a multi-node Oracle RAC cluster with Grid Infrastructure and shared ASM storage, all automated via Ansible."

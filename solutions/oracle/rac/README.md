@@ -407,7 +407,7 @@ DV              Oracle Database Vault                              VALID
 | Oracle SYS Password | ora_db_password | Password for Oracle database administrative users (SYS, SYSTEM). Must meet Oracle password complexity requirements: minimum 8 characters, include at least one uppercase letter, one lowercase letter, and one number. |
 | Cloud Object Storage(COS) Credentials | ibmcloud_cos_service_credentials | JSON service credentials for the IBM Cloud Object Storage instance used to access the COS bucket. To generate credentials: IBM Cloud Console > Cloud Object Storage > your instance > Service Credentials > New credential. See [COS Service Credentials](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-service-credentials) for a JSON example. | | #pragma: allowlist secret
 | COS Oracle Software Storage Configuration | ibmcloud_cos_configuration | IBM Cloud Object Storage (COS) bucket details containing Oracle RAC installation binaries. Do not add a leading '/' to any path. Refer to "Step H" | Refer to "Step H" for sample example |
-| AIX OS Image Name (Optional) | pi_aix_image_name | Name of the IBM PowerVS AIX boot image used to host the Oracle Database. Must be a valid AIX image available in the workspace. To list available images, run: ibmcloud pi images.| Example: 7300-04-00 |
+| AIX OS Image Name (Optional) | pi_aix_image_name | Name of the IBM PowerVS AIX boot image used to host the Oracle Database. Must be a valid AIX image available in the workspace. To list available images, run: ibmcloud pi images.| Example: 7300-04-02 |
 | Number of RAC Nodes | rac_nodes | Number of Oracle RAC nodes to create. Minimum is 2 (required for RAC). All nodes will be provisioned with the same AIX image and instance configuration defined . For more information on Oracle RAC architecture, see [Oracle RAC Documentation](https://docs.oracle.com/en/database/oracle/oracle-database/19/racad/introduction-to-oracle-rac.html)." | 2
 | Oracle Server Time Zone (Optional) | time_zone | Example: US Pacific (Los Angeles) |
 | Cluster Domain Name (Optional) | cluster_domain | DNS domain name for the Oracle RAC cluster. Used to construct fully qualified hostnames for cluster nodes and the SCAN name. This domain must be resolvable within your network." | Example: example.com |
@@ -417,6 +417,15 @@ DV              Oracle Database Vault                              VALID
 | Redo Log Disks (Optional) | pi_redo_volume | Disk configuration for the REDO. Used as the REDO diskgroup in ASM mode or as REDOVG in JFS2 mode. Fields: name (default: REDO), size (disk size in GB), count (number of disks), tier (storage tier, e.g., tier1 or tier3). |  |
 | Redo log member size (MB) (Optional) | redolog_size_in_mb | Size of each redo log member in megabytes (MB). Recommended minimum is 500 MB for production workloads. | Example: 1024 |
 | Resource Tags (Optional) | pi_user_tags | List of tag names to apply to all IBM Cloud PowerVS instances and volumes created by this module. Can be set to null to skip tagging. | Example: ["oracledb"] |
+
+## Known Issues
+
+### ConfigTools fails with rc 255 (CVU clock sync check) on AIX 7.3.4
+
+- **Affected version**: AIX 7.3.4 only (for example, `oslevel -s` returns `7300-04-02-2633`).
+- **Symptom**: During Oracle RAC 19.27 installation, ConfigTools fails with `rc: 255` and `[WARNING] [INS-43080] Some of the configuration assistants failed, were cancelled or skipped. Exit Status is -1`. The Cluster Verification Utility (CVU) clock sync check reports that `xntpd` is not running.
+- **Cause**: The Oracle utility calls the legacy `/usr/sysv/bin/ps` command, which AIX 7.3.4 removed. See [AIX 7.3.4 Release Notes, Removed Legacy Commands and Filesets](https://www.ibm.com/docs/en/ssw_aix_73/pdf/rnbase734_pdf.pdf). If other Oracle utilities depend on the removed commands or filesets, Oracle must update them for AIX 7.3.4.
+- **Action**: Rerun the deployment and ignore the error. The installation then completes successfully.
 
 ## Help and Support
 You can report issues and request features for this module in GitHub issues in the [repository link](https://github.com/terraform-ibm-modules/.github/blob/main/.github/SUPPORT.md)
